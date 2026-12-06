@@ -28,7 +28,7 @@ CASES = [
     ("push_len", lambda: len(_d().push([1.0, 2.0, 3.0])) == 3),
     ("cutoff_in_range", lambda: (_d().push([1.0] * 100), 0.005 <= _d().cutoff() <= 0.05)[1]),
     ("cutoff_bounded", lambda: (lambda x: (x.push([0.5] * 500), 0.005 <= x.cutoff() <= 0.05)[1])(dcadaptive.DcAdaptive(0.005, 0.05))),
-    ("dc_removed", lambda: ([_d().push([5.0] * 800)] and _d().energy_out() < _d().energy_in())[1]),
+    ("dc_removed", lambda: (lambda d: (d.push([5.0] * 800), d.energy_out() < d.energy_in())[1])(_d())),
     ("energy_le", lambda: (_d().push([1.0] * 50), _d().energy_out() <= _d().energy_in() + 1e-9)[1]),
     ("offset_float", lambda: (_d().push([3.0] * 100), isinstance(_d().offset(), float))[1]),
     ("silence", lambda: all(abs(v) < 1e-12 for v in _d().push([0.0] * 10))),
